@@ -257,7 +257,10 @@ def main():
     anchor = input(
         "Enter the 'since' anchor — a date (YYYY-MM-DD), a tag, or a commit SHA: "
     ).strip()
-    branch = input("Enter branch (default: main): ").strip() or "main"
+    # This repository's published default branch is ``master``. Keep the
+    # prompt aligned with it so an empty response does not query a nonexistent
+    # ``main`` branch and silently produce no commits.
+    branch = input("Enter branch (default: master): ").strip() or "master"
 
     console.print(f"\nResolving anchor...")
     try:
